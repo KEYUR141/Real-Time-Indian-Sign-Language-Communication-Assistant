@@ -3,7 +3,6 @@ env/
 
 /data/
 
-.codex
 __pycache__/
 
 # Downloaded datasets
@@ -16,3 +15,7 @@ data/processed/
 
 # Generated social-media artwork
 output/linkedin/
+
+/clg_final_submission/
+/output/
+/tmp/pdfs/
