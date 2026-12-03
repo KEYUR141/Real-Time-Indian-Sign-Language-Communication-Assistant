@@ -223,11 +223,11 @@ Stages 2 and 3 should overlap where possible. The collection interface and raw-v
 - [x] Project direction selected
 - [x] Initial architecture planned
 - [x] Presentation content prepared
-- [ ] Stage 1 reviewed and approved
-- [ ] Stage 2 collection application and three-sign setup completed
-- [ ] MediaPipe prototype implemented
-- [ ] Pilot data collected
-- [ ] Baseline model evaluated
-- [ ] Dynamic model evaluated
-- [ ] Real-time application integrated
-- [ ] Final testing completed
+- [x] Stage 1 reviewed and approved
+- [x] Stage 2 collection application and three-sign setup completed (superseded by public INCLUDE dataset ingestion and manifest pipeline)
+- [x] MediaPipe prototype implemented
+- [x] Pilot data collected
+- [x] Baseline model evaluated
+- [x] Dynamic model evaluated
+- [x] Real-time application integrated
+- [x] Final testing completed
