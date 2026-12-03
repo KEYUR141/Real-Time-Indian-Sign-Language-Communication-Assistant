@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="794" height="1123" viewBox="0 0 794 1123">
+  <g fill="#000000" font-family="Times New Roman, Times, serif">
+    <text x="397" y="285" text-anchor="middle" font-size="24" font-weight="700">Certificate of Examination</text>
+
+    <text x="82" y="342" font-size="16" font-weight="700">Roll Numbers:</text>
+    <text x="205" y="342" font-size="16">GHRUS23011020012, GHRUS23011020031,</text>
+    <text x="205" y="365" font-size="16">GHRUS23011020044, GHRUS23011020023</text>
+
+    <text x="82" y="402" font-size="16" font-weight="700">Names:</text>
+    <text x="205" y="402" font-size="16">Keyur Sherke, Divya Lonare, Lucky Dhepe, Aklesh Soni</text>
+
+    <text x="82" y="439" font-size="16" font-weight="700">Title of Project Report:</text>
+    <text x="247" y="439" font-size="16">Real-Time Indian Sign Language Communication Assistant</text>
+
+    <text x="82" y="495" font-size="16">We, the undersigned, after checking the report mentioned above and the official project</text>
+    <text x="82" y="521" font-size="16">record, hereby approve the submitted project report in partial fulfillment of the requirements</text>
+    <text x="82" y="547" font-size="16">for the degree of Bachelor of Technology in Computer Science and Engineering at G H Raisoni</text>
+    <text x="82" y="573" font-size="16">University, Saikheda. We are satisfied with the volume, quality, correctness, and originality</text>
+    <text x="82" y="599" font-size="16">of the work.</text>
+
+    <g stroke="#000000" stroke-width="1.2">
+      <line x1="83" y1="690" x2="245" y2="690"/>
+      <line x1="445" y1="690" x2="607" y2="690"/>
+      <line x1="83" y1="790" x2="245" y2="790"/>
+      <line x1="445" y1="790" x2="607" y2="790"/>
+      <line x1="83" y1="890" x2="245" y2="890"/>
+      <line x1="445" y1="890" x2="607" y2="890"/>
+      <line x1="83" y1="990" x2="245" y2="990"/>
+      <line x1="445" y1="990" x2="607" y2="990"/>
+    </g>
+
+    <text x="83" y="716" font-size="16">Supervisor</text>
+    <text x="445" y="716" font-size="16">Co-Supervisor</text>
+    <text x="83" y="816" font-size="16">Internal Member</text>
+    <text x="445" y="816" font-size="16">Project Co-ordinator (Internal)</text>
+    <text x="83" y="916" font-size="16">School Dean</text>
+    <text x="445" y="916" font-size="16">External Examiner</text>
+    <text x="83" y="1016" font-size="16">Dean Research</text>
+    <text x="445" y="1016" font-size="16">Dean Academics</text>
+  </g>
+</svg>

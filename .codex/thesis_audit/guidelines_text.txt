@@ -1,0 +1,406 @@
+
+===== PAGE 1 =====
+
+===== PAGE 2 =====
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 3 =====
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 4 =====
+  
+ 
+1. GUIDELINES FOR PROJECT WORK/THESIS 
+ 
+The project report or thesis will be structured into multiple chapters, commencing with an 
+introduction and concluding with a summary and conclusions. Each subsequent chapter will possess a 
+succinct title corresponding to its content. Chapters may further be subdivided into sections, 
+subsections, and even sub-subsections, facilitating a clear and emphasized presentation of the content. 
+In cases where the project entails two or more distinct investigations, the report or thesis may be 
+segmented into multiple parts, each assigned an appropriate title. It's noteworthy that the numbering 
+of chapters will maintain continuity throughout the document. 
+1.1 Introduction 
+ 
+Chapter 1 shall be titled "Introduction." Its purpose is to justify and illuminate the problem at hand, 
+define the topic under scrutiny, and elucidate the aims and scope of the work delineated in the project 
+report or thesis. Additionally, it may underscore the significant contributions made by the 
+investigation. 
+ 
+1.2 Literature Review 
+ 
+Typically, this chapter will serve as Chapter 2 and will offer a critical assessment of prior literature 
+relevant to the investigation's subject matter. The chapter's depth and focus will vary depending on 
+the nature of the research work or investigation. 
+ 
+1.3 Report on the Research work/Thesis work 
+ 
+The reporting on the investigation will be delineated across one or more chapters, each furnished with 
+fitting titles. Emphasis will be placed on elucidating experimental setups, adopted procedures, 
+developed techniques, and methodologies. While essential derivations/formulae will typically be 
+incorporated into the text of these chapters, extensive details, lengthy treatments, and exhaustive 
+results presented in tabular or graphical formats will be relegated to the appendices. 
+ 
+Representative data in tables and figures may, nevertheless, find placement within appropriate 
+chapters. Figures and tables should be promptly introduced following their initial mention in the text. 
+Compact tables and figures (occupying less than half the writing area of the page) should be 
+integrated within the text, whereas larger ones may be allocated to separate pages. Equations should 
+be segregated into distinct lines, with appropriate spacing above and below the equation line, and with 
+equation numbers aligned to the right. 
+ 
+ 
+1.3.1 DATA Collection  
+ 
+ Raw Data & Observations: Should be documented systematically. 
+ Software & Computational Tools Used: Details of simulations, statistical analyses, and 
+modeling tools. 
+ Error Analysis & Reproducibility: Mention possible sources of error and mitigation 
+strategies. 
+ Statistical Analysis: for eg:Software used (e.g., SPSS, R, SAS) and methods applied. 
+
+===== PAGE 5 =====
+  
+ Mathematical Content: Essential derivations and formulae should be included in the main 
+text. Lengthy mathematical treatments should be placed in appendices. 
+ Presentation of Data: Representative tables and figures should be included within relevant 
+chapters. Large tables/figures should be placed on separate pages, while smaller ones (less 
+than half a page) can be embedded within the text. Figures and tables should be introduced 
+in the text before they appear. 
+ Equations: Equations should be written on separate lines with adequate spacing above and 
+below. Equation numbers should be right-aligned for easy reference. 
+ 
+Graphical Representation: Charts, graphs, and images should be labeled and referenced 
+correctly. 
+ 
+Raw Data & Observations: Should be documented systematically. 
+ 
+Software & Computational Tools Used: Details of simulations, statistical analyses, and 
+modeling tools. 
+ 
+Error Analysis & Reproducibility: Mention possible sources of error and mitigation 
+strategies. 
+Note: The based on the research work/Project work/Thesis the above-mentioned points can be 
+considered  
+ 
+ 
+1.4 Results and Discussion 
+ 
+This chapter will serve as the penultimate segment of the project report/thesis, encompassing a 
+comprehensive evaluation of the conducted investigation, accentuating its contributions. The ensuing 
+discussion should logically progress towards drawing inferences and conclusions, while also 
+delineating potential avenues for future exploration and research. 
+
+===== PAGE 6 =====
+  
+ 
+1.5 Summary and Conclusions 
+ 
+ 
+This chapter is the last one in the project report/thesis. Firstly, it will summarize the work done 
+briefly. Then, it will list out clear conclusions from the analysis presented earlier, stating each point 
+separately. Finally, it will discuss potential future research directions. 
+ 
+1.6 Appendix 
+ 
+Elaborate details, extensive derivations, and raw experimental findings should be placed in separate 
+appendices, labeled with Roman numerals (e.g., "Appendix IV"). Since references to published or 
+unpublished literature may be included in the appendices, they should be positioned before the 
+"Literature Cited" section. 
+ 
+1.7 Literature Cited 
+ 
+This section should follow the Appendices, if any; otherwise, it should follow the Summary and 
+Conclusions chapter. The candidates shall follow the style of citation and listing in one of the 
+standard journals in the subject area consistently throughout their report, for example, Harvard." 
+ 
+1. Narsimhachary, D., Bathe, R.N., Padmanabham, G. and Basu, A., 2014. Influence of temperature 
+profile during laser welding of aluminum alloy 6061 T6 on microstructure and mechanical 
+properties. Materials and Manufacturing Processes, 29(8), pp.948-953. 
+However, the names of all the authors along with their initials and the full title of the 
+article/monogram/book etc. have to be given in addition to the journals/publishers, volume, number, 
+pages(s) and year of publication. 
+ 
+Citation from websites should include the names(s) of author(s) (including the initials), full title of the 
+article, website reference and when last accessed. Reference to personal communications, similarly, 
+shall include the author, title of the communication (if any) and date of receipt. 
+ 
+1.8 Publications by the Student/scholar 
+ 
+The candidate's own articles, technical notes, and similar works related to the dissertation topic can be 
+listed after the references. This list can also be included in the table of contents. Additionally, the 
+candidate can include copies of their published works after listing the references. 
+ 
+1.9 Acknowledgements 
+ 
+The acknowledgments by the candidate shall follow the citation of literature, signed by him/her, with 
+date. 
+
+===== PAGE 7 =====
+  
+ 
+ 
+2. PROJECT REPORT/THESIS  FORMAT 
+ 
+2.1 Paper 
+ 
+2.1.1 Quality: The project report/thesis should be printed or photocopied on white bond paper with a 
+whiteness of 95% or above, and a weight of 70 grams per square meter or more. 
+ 
+2.1.2 Size: The size of the paper shall be standard A4; height 297 mm, width 210 mm. 
+ 
+2.1.3 Type Setting: Text Processing and Printing: The text shall be printed on single sides employing 
+LaserJet or Inkjet printer, the text having been processed using a standard text processor. The 
+standard font shall be Times New Roman of 12 pts with 1.5-line spacing. 
+ 
+2.1.4 Page Format: Printed Sheets shall have the following written area and margins: 
+ 
+Top Margin
+15 mm;
+Head Height
+3 mm
+Head Separation
+12 mm
+Bottom Margin
+22 mm
+Footer
+3 mm;
+Foot Separation
+10 mm
+Text Height
+245 mm
+Text Width
+160 mm
+ 
+ 
+When header is not used the top margin shall be 30 mm. 
+ 
+Left Margin
+30 mm
+Right Margin
+20 mm
+Single sided 
+ 
+ 
+ 
+2.1.5 Pagination: In the text of the report, page numbering shall be done using Hindu Arabic 
+numerals, placed at the center of the footer. However, if the candidate chooses a header style, the 
+page number shall appear at the top right corner for odd-numbered pages and at the top left corner for 
+even-numbered pages. 
+ 
+The number "1" for the first page of the Introduction chapter will not be printed; instead, the second 
+page will bear the number "2". Subsequent chapters will start on a new page. If header style is 
+selected, the first page of each chapter will not have a header, and the page number shall be centered 
+at the footer. 
+ 
+Pagination for pages preceding the Introduction chapter will be in lowercase Roman numerals, for 
+example, "iv". 
+
+===== PAGE 8 =====
+  
+ 
+ 
+ 
+2.1.6 Header: If the header style is selected, on even-numbered pages, the header can display the 
+Chapter number and Section number (e.g., Chapter 2, Section 3), while on odd-numbered pages, it 
+can display the Chapter title or Section title. 
+ 
+2.1.7 Paragraph format: The vertical space between paragraphs should be approximately 2.5-line 
+spacing. The first line of each paragraph should typically be indented by five characters or 12 mm. 
+However, a candidate may choose not to indent if sufficient paragraph separation is provided. Ideally, 
+a paragraph should consist of more than one line, and a single line of a paragraph should not be left at 
+the top or bottom of a page (avoiding windows or orphans). Additionally, the word at the right end of 
+the first line of a page or paragraph should, as much as possible, not be hyphenated. 
+ 
+ 
+2.2 Chapter and Section Format 
+ 
+2.2.1 Chapter: Each chapter will commence on a new page with an extra top margin of 
+approximately 75mm. 
+ 
+The chapter number (in Hindu-Arabic) and title will be centered on the line in boldface, using a font 
+size of 6 mm (equivalent to 18pt), and employing both upper and lower case letters (avoiding all 
+capitals or small capitals). 
+A vertical gap of about 25 mm will be maintained between the lines displaying the chapter number 
+and title, as well as between the chapter title line and the first paragraph. 
+2.2.2 Sections and Subsections: A chapter can be subdivided into sections, subsections, and sub- 
+subsections to present different concepts separately. 
+ 
+Sections and subsections may be numbered using decimal points, such as 2.2 for the second section in 
+Chapter 2 and 2.3.4 for the fourth subsection in the third section of Chapter 2. 
+ 
+Chapters, sections, and subsections will be included in the table of contents with page numbers 
+aligned to the right. Further subdivisions need not be numbered or included in the contents. 
+ 
+The titles of sections and subsections, along with their numbers, will be displayed in boldface fonts of 
+5mm (16pt) for sections and 4mm (14pt) for subsections, respectively. They will be aligned to the left 
+(not centered), with a 15 mm space above and below these lines. 
+ 
+For further subdivisions, font sizes of 3mm and 3.5mm may be used, along with boldface, small caps, 
+all caps, and italics for the titles. These titles will also be aligned to the left or centered, but they will 
+not be featured in the table of contents. 
+ 
+2.2.3 Table / Figure Format: Whenever feasible, tables and figures should be oriented in portrait 
+style. Tables and figures of smaller size (occupying less than half of the writing area of a page) should 
+be integrated within the text, while larger ones can be placed on separate pages. Each table and figure 
+should be numbered according to the corresponding chapter. 
+
+===== PAGE 9 =====
+  
+ 
+ 
+ 
+3 AUXILIARY FORMAT 
+ 
+3.1 Binding 
+The evaluation copies of the project report/thesis may be spiral bound or soft bound. However, the 
+final hard bound copies must be submitted before the viva-voce examination, adhering to the 
+following color specifications: 
+ 
+ 
+UG (For all schools) Project report/Thesis /Thesis Grey 
+PG (For all schools) Project report/Thesis /Thesis Black 
+ 
+3.2 Front CoversThe front covers must include the following details, arranged as specified: 
+ 
+The full title of the report/thesis, presented in a 6 mm (22 point) size font, properly centered and 
+positioned at the top of the page. 
+ 
+The full name(s) of the candidate(s), displayed in a 4.5 mm (15 point) size font, properly centered in 
+the middle of the page. 
+A replica of the university emblem, measuring 2.0 cm in height and 4.5 cm in width, followed by the 
+name of the department/school, the name of the university, and the year of submission. Each detail 
+should be placed on a separate line, properly centered at the bottom of the page. 
+ 
+ 
+3.2.1 Lettering: All lettering shall be embossed in gold. 
+ 
+3.2.2 Bound back: The degree, the name of the candidate and the year of submission shall also be 
+embossed on the bound (side) in gold. 
+3.3 Blank Sheets: In addition to the white sheets (binding requirement) two white sheets shall be put 
+at the beginning and the end of the report. 
+ 
+3.4 Title Sheet: This shall be the first printed page of the Project report/Thesis and shall contain the 
+submission statement: the Project report/Thesis submitted in partial fulfilment of the requirements of 
+the UG/PG Degree, the name and Roll No. of the candidate, name(s) of the Supervisor and Co- 
+supervisor(s) (if any), School/Department, University and year of submission. 
+ 
+Sample copy of the 'Title Sheet' is appended (Specimen 'A'). 
+ 
+3.5 Dedication Sheet: If the candidate so desires(s), he/she may dedicate his/her report, which 
+statement shall follow the title page. If included, this shall form the page 1 of the auxiliary sheets but 
+shall not have a page number. 
+ 
+3.6 Approval Sheet: In the absence of a dedication sheet this will form the first page and, in that 
+
+===== PAGE 10 =====
+ 
+ 
+case, shall not have a page number. Otherwise, this will bear the number two in Roman lower case 
+ at the center of the footer. The top line shall be: Approval for UG/PG Project report/Thesis 
+/Thesis 
+ 
+A sample copy of the Approval Sheet is appended (Specimen `B') 
+ 
+3.7 Abstract: The 500-word abstract shall highlight the important features of the Project 
+report/Thesis and shall correspond to the electronic version to be submitted to the Library for 
+inclusion in the website. 
+ 
+3.8 Contents: The contents shall follow the Abstract and shall enlist the titles of the chapters, section 
+and subsection using decimal notation, as in the text, with corresponding page number against them, 
+flushed to the right. 
+ 
+3.8.1 List of Figures and Tables: Two separate lists of Figure captions and Table titles along with 
+their numbers and corresponding page numbers against them shall follow the Contents. 
+3.9 Abbreviation Notation and Nomenclature: A complete and comprehensive list of all 
+abbreviations, notations and nomenclature including Greek alphabets with subscripts and superscripts 
+shall be provided after the list of tables and figures. As far as possible, generally accepted symbols 
+and notation should be used. Auxiliary page from dedication (if any) to abbreviations shall be 
+numbered using Roman numerals in lower case, while the text starting from the Introduction shall be 
+in Hindu Arabic. The first pages in the both the cases shall not bear a page number. 
+ 
+3.10 A Declaration of Academic Honesty and Integrity: A declaration of Academic honesty and 
+integrity is required to be included along with every Project report/Thesis after the approval sheet. 
+ 
+The format of this declaration is given in Specimen 
+ attached. 

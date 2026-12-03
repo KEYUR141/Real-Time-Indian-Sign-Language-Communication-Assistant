@@ -1,0 +1,1705 @@
+
+===== PAGE 1 =====
+Real-Time Indian Sign Language
+Communication Assistant 
+A thesis submitted in partial fulfillment of the requirements for the degree of
+in 
+by 
+Under the supervisionof
+Dean, School of Engineering andTechnology 
+Bachelor of Technology 
+Computer Science and Engineering 
+Keyur Sherke (GHRUS23011020012)
+Divya Lonare (GHRUS23011020031)
+Lucky Dhepe (GHRUS23011020044) 
+Alkesh Soni (GHRUS23011020023) 
+Dr. Rahul Khokale
+Department of Computer Science and Engineering
+School of Engineering and Technology 
+G H Raisoni University, Saikheda 
+November 2026 
+
+===== PAGE 2 =====
+Certificate of Examination 
+We, the undersigned, have examined the thesis entitled Real-Time Indian Sign Language
+Communication Assistant submitted by Keyur Sherke, Divya Lonare, Lucky Dhepe, and Alkesh
+Soni in partial fulfillment of the requirements for the Bachelor of Technology degree in
+Computer Science and Engineering. 
+After examining the thesis and the official project record, we approve the work for
+evaluation. The approval records the volume, technical correctness, documented results, and
+originality of the submitted project. It does not remove the candidates' responsibility for the
+accuracy of the data, citations, and claims made in the thesis. 
+____________________________
+Supervisor 
+____________________________
+Project Coordinator 
+____________________________ 
+Dean, School of Engineering and Technology 
+____________________________
+Internal Member 
+____________________________
+External Examiner 
+____________________________
+Dean Academics 
+I
+G H RAISONI UNIVERSITY
+(Established Under UGC (2f) and Madhya Pradesh Niji Vishwavidyalaya (Sth Sanchalan)
+Adhiniyam Act No. 17 of 2007), Gram Dhoda Borgaon, Village-
+Teh-Saunsar, Dist.-Chhindwara, (M.P.) – 480337
+Tel: +91 9111104290/91, Web: www.ghru.edu.in, E-Mail: info@ghru.edu.in
+School of Engineering & Technology
+Department of Computer Science and Engineering
+
+===== PAGE 3 =====
+II
+G H RAISONI UNIVERSITY
+(Established Under UGC (2f) and Madhya Pradesh Niji Vishwavidyalaya (Sth Sanchalan)
+Adhiniyam Act No. 17 of 2007), Gram Dhoda Borgaon, Village-
+Teh-Saunsar, Dist.-Chhindwara, (M.P.) – 480337
+Tel: +91 9111104290/91, Web: www.ghru.edu.in, E-Mail: info@ghru.edu.in
+School of Engineering & Technology
+Department of Computer Science and Engineering
+Declaration 
+We declare that the thesis entitled Real-Time Indian Sign Language Communication Assistant
+records the work carried out by us under the supervision of Dr. Rahul Khokale. The
+implementation, experiments, analysis, and conclusions reported here are based on the project
+repository, the cited research literature, and the recorded benchmark artifacts. 
+Ideas, datasets, software libraries, figures, and published results belonging to others are
+acknowledged through citations and references. We have not knowingly fabricated data,
+concealed failed experiments, or represented the isolated-sign classifier as a complete sign-
+language translation system. This thesis has not been submitted previously for another degree or
+diploma. 
+____________________________
+Keyur Sherke
+GHRUS23011020012 
+____________________________
+Lucky Dhepe
+GHRUS23011020044 
+____________________________
+Divya Lonare
+GHRUS23011020031 
+____________________________
+Alkesh Soni 
+GHRUS23011020023 
+
+===== PAGE 4 =====
+II
+G H RAISONI UNIVERSITY
+(Established Under UGC (2f) and Madhya Pradesh Niji Vishwavidyalaya (Sth Sanchalan)
+Adhiniyam Act No. 17 of 2007), Gram Dhoda Borgaon, Village-
+Teh-Saunsar, Dist.-Chhindwara, (M.P.) – 480337
+Tel: +91 9111104290/91, Web: www.ghru.edu.in, E-Mail: info@ghru.edu.in
+School of Engineering & Technology
+Department of Computer Science and Engineering
+Supervisor Certificate 
+This is to certify that the work presented in the thesis entitled Real-Time Indian Sign
+Language Communication Assistant was carried out by Keyur Sherke, Divya Lonare, Lucky
+Dhepe, and Alkesh Soni under my supervision and guidance. The work forms part of the
+requirements for the Bachelor of Technology degree in Computer Science and Engineering at
+G H Raisoni University, Saikheda. 
+To the best of my knowledge, the thesis reports the students' project work and has not 
+been submitted earlier, in whole or in part, for a degree or diploma at another institution. 
+____________________________
+Dr. Rahul Khokale 
+Supervisor and Dean, SOET 
+
+===== PAGE 5 =====
+IV
+G H RAISONI UNIVERSITY
+(Established Under UGC (2f) and Madhya Pradesh Niji Vishwavidyalaya (Sth Sanchalan)
+Adhiniyam Act No. 17 of 2007), Gram Dhoda Borgaon, Village-
+Teh-Saunsar, Dist.-Chhindwara, (M.P.) – 480337
+Tel: +91 9111104290/91, Web: www.ghru.edu.in, E-Mail: info@ghru.edu.in
+School of Engineering & Technology
+Department of Computer Science and Engineering
+Acknowledgement 
+We thank our supervisor, Dr. Rahul Khokale, for reviewing the direction of the project and for
+allowing us to develop it through successive dataset, modelling, and live-inference stages. His
+feedback helped us separate benchmark performance from the more difficult problem of
+reliable webcam use. 
+We are grateful to the faculty of the Department of Computer Science and Engineering and the
+School of Engineering and Technology for the facilities and academic guidance provided during
+the project. We also acknowledge AI4Bharat and the creators of the INCLUDE dataset, Google
+MediaPipe, PyTorch, OpenCV, FastAPI, and the authors of the research cited in this thesis. 
+Finally, we thank our families and classmates for their patience during long dataset downloads,
+feature extraction, model training, testing, and presentation preparation.  
+
+===== PAGE 6 =====
+V
+G H RAISONI UNIVERSITY
+(Established Under UGC (2f) and Madhya Pradesh Niji Vishwavidyalaya (Sth Sanchalan)
+Adhiniyam Act No. 17 of 2007), Gram Dhoda Borgaon, Village-
+Teh-Saunsar, Dist.-Chhindwara, (M.P.) – 480337
+Tel: +91 9111104290/91, Web: www.ghru.edu.in, E-Mail: info@ghru.edu.in
+School of Engineering & Technology
+Department of Computer Science and Engineering
+Abstract 
+This project investigates isolated Indian Sign Language recognition from ordinary RGB video.
+The implemented pipeline detects both hands and selected upper-body pose points with Google
+MediaPipe, normalizes the landmark coordinates, samples each clip to a maximum of 64 frames,
+and classifies the resulting sequence with a project-trained model. One temporal frame contains
+255 values derived from 51 landmarks, confidence values, and detection indicators. 
+The data work used the AI4Bharat INCLUDE dataset. The local collection contains 4,284
+verified videos occupying 53.84 GB. The first benchmark used INCLUDE-50 with 958
+videos and 50 classes. The complete local benchmark excluded the unavailable Second
+(Number) class and retained 4,284 videos across 262 classes. All selected videos were
+converted to validated compressed landmark archives. 
+Three model families were compared. On the full INCLUDE test split, the radial-basis-function
+Support Vector Machine reached 51.05 percent Macro F1, the Long Short-Term Memory
+network reached 64.01 percent, and the compact Transformer reached 94.47 percent. The
+Transformer correctly classified 770 of 816 test videos. A larger Transformer performed worse
+on validation data, so the compact model was retained. 
+Offline inference was then connected to checkpoint loading, single-video prediction, manual
+webcam sequence capture, unknown rejection, duplicate suppression, evaluation logs,
+FastAPI endpoints, and a React presentation interface. A known INCLUDE video for the sign
+hat produced the correct top prediction. Live webcam trials remain less reliable because the
+training recordings and the demonstration environment differ in signer, framing, movement
+timing, handedness, and landmark coverage. The present system is therefore an isolated-sign
+research prototype, not a continuous ISL translator. Future work must collect consented
+webcam data, calibrate rejection thresholds, evaluate unseen local signers, and improve
+robustness to occlusion and recording differences. 
+
+===== PAGE 7 =====
+Contents 
+Chapter 2 Literature Review..................................................................................................4
+2.1 Research Context...........................................................................................................4
+Chapter 3 Dataset and System Design...................................................................................6
+3.1 System Architecture......................................................................................................6
+3.2 Dataset identity..............................................................................................................7
+3.3 Verified local inventory.................................................................................................7
+3.4 Manifest verification.....................................................................................................8
+3.4.1 INCLUDE-50......................................................................................................8
+3.4.2 Full INCLUDE....................................................................................................9
+3.5 What the collected data supports...................................................................................9
+3.6 Selected Landmark Representation.............................................................................10
+3.7 Detector and Timestamp Decisions.............................................................................10
+3.8 Normalization and Sampling.......................................................................................11
+3.9 Archive and Provenance Contract...............................................................................11
+Chapter 4 Methodology and Model Development..............................................................12
+4.1 Evaluation Equations...................................................................................................12
+Certificate of Examination........................................................................................................i
+Declaration................................................................................................................................ ii
+Supervisor Certificate.............................................................................................................iii
+Acknowledgement.................................................................................................................... iv
+Abstract...................................................................................................................................... v
+Contents.................................................................................................................................... vi
+List of Figures...........................................................................................................................ix
+List of Tables..............................................................................................................................x
+List of Abbreviations...............................................................................................................xi
+Chapter 1 Introduction............................................................................................................1
+1.1 Problem and Motivation................................................................................................1
+1.2 Aim and Objectives.......................................................................................................1
+1.3 Scope.............................................................................................................................2
+1.4 Requirements and Success Criteria...............................................................................2
+1.5 Ethics and Accessibility................................................................................................3
+1.6 Research Questions.......................................................................................................3
+VI
+
+===== PAGE 8 =====
+4.2 Extraction Pilot............................................................................................................12
+4.3 Dataset Used for the Modelling Milestone..................................................................13
+4.4 Quality Controls..........................................................................................................13
+4.5 Limitations...................................................................................................................14
+4.6 Shared Input Pipeline..................................................................................................14
+4.7 SVM Workflow...........................................................................................................15
+4.8 LSTM Workflow.........................................................................................................15
+ 4.9 Compact Transformer Workflow.................................................................................15
+4.10 Validation, Early Stopping, and Patience..................................................................16
+4.11 Metrics and Dataset Splits.........................................................................................17
+Chapter 5 Results and Discussion........................................................................................18
+5.1 Dataset and Feature Integrity......................................................................................18
+5.2 Evaluation Protocol.....................................................................................................19
+5.3 Model Configurations..................................................................................................19
+5.4 Validation Results........................................................................................................20
+5.5 Test Results..................................................................................................................21
+5.6 Transformer Test Errors...............................................................................................22
+5.7 Why the Transformer Performed Well........................................................................23
+5.8 Limitations and Interpretation.....................................................................................23
+5.9 Reproducibility and Automated Tests.........................................................................23
+5.10 Benchmark Scope......................................................................................................24 
+5.11 Locked Results..........................................................................................................25
+5.12 Transformer Selection...............................................................................................25
+5.13 Interpretation.............................................................................................................26
+5.14 Frozen-Test Decision.................................................................................................26
+Chapter 6 Application Implementation and Testing..........................................................27
+6.1 Checkpoint and Prediction Path..................................................................................27
+6.2 Manual Isolated Webcam Capture...............................................................................27
+6.3 Unknown Rejection and Output Control.....................................................................28
+6.4 FastAPI and React Interface........................................................................................28
+6.5 Automated Verification...............................................................................................29
+Chapter 7 Conclusions and Future Scope............................................................................30
+7.1 Conclusions.................................................................................................................30
+7.2 Current Limitations.....................................................................................................30
+7.3 Future Scope................................................................................................................31
+VII
+
+===== PAGE 9 =====
+Chapter 8 References................................................................................................................32
+         8.1 References....................................................................................................................32
+Appendix I Reproducibility Commands..............................................................................33
+Appendix II Feature Schema................................................................................................34
+Appendix III Final Benchmark Summary..........................................................................35
+Appendix IV Student Profiles...................................................................................................36
+ 
+VIII
+
+===== PAGE 10 =====
+List of Figures 
+Figure 3.1 End-to-end recognition pipeline..........................................................................6
+Figure 6.1 Webcam sign-boundary trial and manual capture workflow..............................28 
+IX
+
+===== PAGE 11 =====
+List of Tables 
+Table 1.1 Project requirements...............................................................................................2
+Table 2.1 Primary literature and its use in the project.........................................................5
+Table 3.2 Dataset identity........................................................................................................7
+Table 3.3 Verified local inventory...........................................................................................7
+Table 3.4 INCLUDE-50..............................................................................................................8
+Table 3.5 Full INCLUDE.........................................................................................................9
+Table 4.1 Extraction Pilot......................................................................................................12
+Table 4.2 Dataset Used for the Modelling Milestone..........................................................13
+Table 4.3 Compact Transformer Workflow.........................................................................16
+Table 5.1 Dataset and Feature Integrity..............................................................................18
+Table 5.2 Model Configuration..................................................................................................20
+Table 5.3.1 Validation Results...................................................................................................20
+Table 5.3.2 Validation Results...................................................................................................20
+Table 5.4 Test Results.............................................................................................................21
+Table 5.5 Transformer Test Errors.......................................................................................22
+Table 5.6 Transformer Test Errors.......................................................................................22
+Table 5.7 Benchmark Scope..................................................................................................24
+Table 5.8 Locked Results.......................................................................................................25
+Table 6.1 Application implementation status......................................................................29
+Table A.1 Temporal feature schema.....................................................................................34
+Table A.2 Locked test results.....................................................................................................35 
+X
+
+===== PAGE 12 =====
+List of Abbreviations 
+Abbreviation 
+Meaning 
+SVM
+F1
+ISL
+LSTM
+CNN
+GRU
+FPS
+UI
+RBF
+CUDA
+API
+ISLRTC
+Gated Recurrent Unit
+Radial Basis Function 
+Indian Sign Language
+Support Vector Machine 
+Long Short-Term Memory 
+Convolutional Neural Network 
+User Interface 
+Application Programming Interface 
+Frames per second 
+Compute Unified Device Architecture
+Harmonic mean of precision and recall
+Indian Sign Language Research and Training Centre 
+XI
+
+===== PAGE 13 =====
+CHAPTER 1
+INTRODUCTION
+
+===== PAGE 14 =====
+ 1. Introduction 
+The aim is to develop a landmark-based ISL communication assistant that recognizes a fixed
+isolated-sign vocabulary and exposes the result through command-line, webcam, API, and
+browser interfaces. The implementation objectives are: 
+prepare manifest-controlled INCLUDE splits and validated MediaPipe landmark archives; 
+Indian Sign Language communicates through coordinated handshape, orientation, location,
+movement, body posture, and facial behavior. A recognition system must therefore examine an
+ordered visual sequence rather than treat every sign as a static hand pose. 
+This project studies whether an ordinary webcam, MediaPipe landmarks, and a compact
+sequence classifier can recognize one sign at a time from a fixed ISL vocabulary. The system
+converts an accepted prediction to text. Continuous conversation, grammatical translation, and
+high-risk interpretation remain outside the present scope. 
+Indian Sign Language uses handshape, orientation, movement, location, posture, and facial
+behaviour together. Most everyday software does not interpret these visual sequences, which
+limits direct communication when an ISL user and a non-signer do not share an interpreter.
+This project investigates a practical first step: recognizing one isolated sign at a time from
+ordinary RGB video and presenting the accepted class as text. 
+The work is motivated by the availability of the INCLUDE dataset, real-time landmark tracking
+through Google MediaPipe, and compact temporal classifiers that can run on consumer
+hardware. The project does not claim to translate continuous ISL conversation. Its purpose is to
+build and evaluate a reproducible isolated-sign recognition pipeline, then identify why a strong
+offline benchmark can still fail for a new webcam user. 
+1.2 Aim and Objectives 
+1.1 Problem and Motivation 
+1
+ Introduction 
+CHAPTER 1
+SOET | GHRUS
+
+===== PAGE 15 =====
+2
+ Introduction 
+CHAPTER 1
+SOET | GHRUS
+The implemented system accepts a complete video clip or a manually bounded webcam
+sequence containing one sign. It detects both hands and selected upper-body pose landmarks,
+normalizes and samples the sequence, and returns ranked predictions from a fixed INCLUDE
+vocabulary. Supported outputs are text labels, probabilities, coverage measurements, and
+diagnostic reasons for rejecting an input. 
+Continuous sign segmentation, ISL grammar translation, unconstrained conversation, medical
+or legal interpretation, and automatic learning from users are outside the evaluated scope. The
+prototype is a research system and should not replace a qualified interpreter in settings where
+a wrong output could cause harm. 
+1.3 Scope 
+1.4 Requirements and Success Criteria 
+Table 1.1 Project requirements 
+Data 
+Models 
+Features 
+Inference 
+Use explicit manifests, stable class identifiers, and reproducible
+train, validation, and test splits. 
+Store a fixed landmark schema with masks,
+confidence, timestamps, and extraction metadata. 
+Train comparable baselines and choose hyperparameters without
+consulting the frozen test result. 
+Load a self-describing checkpoint and apply the same
+sampling and normalization used in training. 
+compare a classical SVM with recurrent and self-attention sequence models; 
+select the final model using validation Macro F1 and evaluate the test split once; 
+reuse the training-time normalization, label map, and temporal sampling during inference; and measure
+rejection behaviour and document the remaining gap between dataset and  live-webcam use. 
+Requirement 
+Area 
+
+===== PAGE 16 =====
+3
+ Introduction 
+CHAPTER 1
+SOET | GHRUS
+Area 
+Requirement 
+Quality 
+Usability 
+Support uploaded video and explicit start/stop
+webcam capture with visible rejection reasons. 
+Report accuracy, Macro F1, class errors, landmark
+coverage, automated tests, and known limitations. 
+Can MediaPipe hand and pose landmarks represent enough movement information to  classify the
+selected INCLUDE signs? 
+How do SVM, LSTM, and compact Transformer models compare when trained on the  same
+landmark archives and split identities? 
+Which data and interface changes are required to transfer the offline classifier to reliable live use?  
+Any locally recorded evaluation data must be collected with informed consent, limited to the
+stated experiment, and stored without unnecessary personal information. Dataset and live
+results must be reported separately because signer, camera, clothing, background, and
+movement differences can change performance. Confidence values must not be presented as
+proof that a sign was understood correctly. 
+The interface should use readable text, keyboard-accessible controls, clear capture states, and
+explicit unknown output. Development should involve Deaf and ISL users before the system is
+described as an assistive product. The current thesis therefore reports both the strong INCLUDE
+benchmark and the weaker live-webcam behaviour. 
+The modelling milestone is successful when the pipeline processes the selected manifests
+without silent omissions, produces validated features, and improves over the non-temporal SVM
+baseline. The application milestone requires a repeatable prediction path, automated tests, and
+honest rejection of inputs that do not meet minimum sequence or landmark-coverage conditions. 
+1.6 Research Questions 
+1.5 Ethics and Accessibility 
+
+===== PAGE 17 =====
+CHAPTER 2
+LITERATURE SURVRY
+
+===== PAGE 18 =====
+4
+Literature Survey
+CHAPTER 2
+SOET | GHRUS
+ 2. Literature Review 
+The literature review connects the project's isolated-sign task with published ISL datasets,
+landmark tracking, and sequence-classification methods. It also explains why resources intended
+for continuous translation were studied but not mixed into the training benchmark. 
+Automatic sign-language systems are usually divided into fingerspelling, isolated-sign
+recognition, continuous-sign recognition, and translation. The present work belongs to isolated-
+sign recognition because every input clip contains one labelled sign. Continuous recognition
+would also need to locate sign boundaries, while translation would have to model ISL grammar
+and produce a natural spoken-language sentence [9]. 
+Sridhar and colleagues introduced INCLUDE as a large isolated Indian Sign Language dataset
+and published the benchmark at ACM Multimedia 2020 [1]. Its class labels, semantic folders,
+and official split manifests made it suitable for a controlled comparison of landmark-based
+classifiers. ISLTranslate later supplied 31,000 continuous ISL-English sentence or phrase pairs
+[7], and iSign expanded the research setting to more than 118,000 pairs and several pose, text,
+and semantic tasks [8]. These resources describe longer-term translation goals, but they do not
+change the scope of the current isolated-sign prototype. 
+MediaPipe Hands estimates 21 landmarks for each detected hand and is designed for
+interactive on-device tracking [3]. This project combines those hand points with nine upper-
+body pose points. The resulting representation removes most background texture and clothing
+information before classification, reducing the amount of data needed compared with an end-
+to-end pixel model. It can still fail when fingers overlap, the hand leaves the frame, motion
+blur hides joints, or the webcam view differs from the training recordings. 
+The model comparison follows three established approaches. Support Vector Machines
+construct separating decision surfaces in a transformed feature space [4]. LSTM networks use
+recurrent memory and gates to retain information across a sequence [5]. Transformers replace
+recurrence with self-attention, allowing one frame to compare directly with another while
+retaining order through positional information [6]. The project tests these approaches on the
+same landmark archives and selects models by validation Macro F1. 
+2.1 Research Context 
+
+===== PAGE 19 =====
+5
+Literature Survey
+CHAPTER 2
+SOET | GHRUS
+Table 2.1 Primary literature and its use in the project 
+Source 
+Contribution 
+Use in this project 
+MediaPipe Hands [3] 
+iSign [8] 
+LSTM [5] 
+ISLRTC dictionary [10] 
+INCLUDE [1] 
+Transformer [6]
+ISLR survey [9] 
+ISLTranslate [7]
+Support-vector networks [4] 
+Isolated ISL dataset and
+benchmark 
+Taxonomy and methods for
+isolated recognition 
+Continuous ISL-English pairs
+Recurrent long-range memory
+Margin-based kernel classifier 
+Pose, video, text, and semantic
+tasks 
+Self-attention sequence model
+Real-time hand landmark tracking 
+Authoritative vocabulary reference 
+Selected classifier 
+Temporal baseline 
+Future translation reference 
+Classical sequence-summary
+baseline 
+Scope and evaluation context 
+Future sentence-level research
+reference 
+Primary training and evaluation
+data 
+Feature extraction for both hands 
+Sign and terminology verification 
+
+===== PAGE 20 =====
+CHAPTER 3
+ DATASET 
+AND
+ SYSTEM DESIGN 
+
+===== PAGE 21 =====
+6
+Dataset and System Design 
+CHAPTER 3
+SOET | GHRUS
+3. Dataset and System Design 
+During inference, a webcam or uploaded video supplies frames to MediaPipe. The same
+landmark order and normalization rules used for training produce a 64 by 255 tensor. The
+compact Transformer returns one score per sign class. A decision layer can reject the
+result when too few frames are present, hand coverage is poor, probability is low, or the
+leading classes are too close. Accepted output is presented as text and can later be
+connected to speech synthesis. 
+The system design begins with a versioned dataset manifest and ends with a checkpoint that can
+reproduce the training-time feature path during inference. This chapter records the local data
+inventory, path rules, landmark schema, normalization, archive contract, and application
+architecture. 
+The application separates data preparation, model training, inference, and presentation. Raw
+videos remain outside the Git repository. Manifest loaders select the required split, the path
+resolver handles MOV and MP4 extension differences, and the extractor writes versioned NPZ
+archives. Training scripts consume only those manifest-selected archives. The final checkpoint
+stores the model configuration, normalization statistics, and label map needed by inference. 
+3.1 System Architecture 
+Figure 3.1 End-to-end recognition pipeline 
+
+===== PAGE 22 =====
+3.2 Dataset identity 
+3.3 Verified local inventory 
+Table 3.2 Dataset identity 
+Table 3.3 Verified local inventory 
+Field
+Metric 
+Value 
+Verified value 
+Dataset-card licence 
+Official release year 
+Extracted video size
+Extracted video files
+Official dataset record 
+Reference implementation 
+Hugging Face metadata page 
+Task 
+Top-level semantic categories 
+Dataset
+Provider
+Paper DOI 
+Dataset version 
+Empty video files 
+AI4Bharat, IIT Madras 
+0
+15
+2020 
+4,284 
+53.84 GB 
+Zenodo v1 
+CC BY 4.0 
+<https://zenodo.org/records/4010759> 
+Isolated Indian Sign Language recognition 
+<https://github.com/AI4Bharat/INCLUDE> 
+<https://doi.org/10.1145/3394171.3413528> 
+INCLUDE: Indian Lexicon Sign Language Dataset 
+<https://huggingface.co/datasets/ai4bharat/INCLUDE> 
+The dataset contains videos of individual signs rather than complete signed sentences. It is
+suitable for the project's initial isolated-sign recognition system, but it is not by itself a
+continuous ISL translation dataset. 
+7
+SOET | GHRUS
+Dataset and System Design 
+CHAPTER 3
+
+===== PAGE 23 =====
+Split
+Metric
+Manifest entries 
+Locally present 
+Missing 
+Verified value 
+Completeness 
+Test
+Total
+Train
+Validation 
+INCLUDE-50 classes 
+Official full INCLUDE classes
+Complete INCLUDE-50 videos 
+77
+689
+192
+958
+Locally populated full-dataset classes 
+Free space on E: after collection and verification 
+77
+689
+192
+958
+0
+0
+0
+0
+50
+263
+262
+958
+60.15 GB 
+100%
+100%
+100%
+100%
+INCLUDE-50 is fully present and is 
+milestone. 
+the selected dataset 
+for 
+the first modelling 
+The official Zenodo distribution consists of 44 ZIP archives totaling approximately 56.8 GB
+compressed. The download script processed archives sequentially, verified each available MD5
+checksum before extraction, and deleted completed ZIP files to avoid retaining a second full
+copy of the dataset. 
+The original publication describes INCLUDE-50 as 766 training videos and 192 test videos.
+In the repository manifests, those 766 development videos are divided into 689 train + 77
+validation. 
+3.4 Manifest verification 
+3.4.1 INCLUDE-50 
+Table 3.4 INCLUDE-50 
+8
+CHAPTER 3
+SOET | GHRUS
+Dataset and System Design 
+
+===== PAGE 24 =====
+3.4.2 Full INCLUDE 
+Table 3.5 Full INCLUDE 
+Split
+Manifest entries 
+Locally present 
+Missing 
+Completeness 
+Test
+Train
+Total
+Validation 
+348
+817
+3,127
+4,292
+347
+816
+3,121
+4,284
+6
+1
+1
+8
+99.81%
+99.71%
+99.88%
+99.81%
+The collected data supports: 
+classification of one isolated ISL sign per video; 
+development with a manageable 50-sign vocabulary; 
+later expansion toward 262 locally populated classes from full INCLUDE;
+RGB video modelling; 
+MediaPipe hand, pose, and face landmark extraction; 
+comparison of video-based and landmark-based recognition models;
+evaluation with the official train, validation, and test manifests. 
+It does not independently support: 
+unrestricted ISL conversation recognition;
+automatic segmentation of continuous signing;
+complete ISL sentence translation; 
+national coverage of all regional ISL variants; 
+All eight missing manifest entries belong to one class: 
+Missing paths: 
+This discrepancy does not affect INCLUDE-50. If the project later trains on full
+INCLUDE, it must either recover these eight videos or explicitly exclude the Second
+(Number) class and its manifest entries. 
+3.5 What the collected data supports 
+9
+Dataset and System Design 
+CHAPTER 3
+SOET | GHRUS
+
+===== PAGE 25 =====
+claims that performance will generalize to every signer or webcam environment. The source data was
+recorded in Chennai, Tamil Nadu. Regional 
+deployment-specific evaluation will therefore remain necessary. 
+and 
+ 
+Hand slots are assigned from MediaPipe handedness rather than detection order. If two
+detections claim the same side, the higher-confidence detection is retained. A manual
+handedness-swap option is available for mirrored-input investigation, but is not enabled by
+default. 
+Missing detections remain zero-filled and are accompanied by explicit masks. They are not silently
+interpreted as observed coordinates.  
+Each sampled frame contains 51 landmarks: 
+21 left-hand landmarks; 
+21 right-hand landmarks; 
+9 pose landmarks covering the upper body; 
+3 coordinates per landmark; 
+one confidence value and one detection indicator per landmark. 
+Face landmarks are disabled for this benchmark. A temporal model receives 255 values per
+frame: 153 coordinates, 51 confidence values, and 51 detection indicators. Sequences are
+sampled or padded to 64 frames. 
+3.6 Selected Landmark Representation 
+3.7 Detector and Timestamp Decisions 
+10
+Dataset and System Design 
+CHAPTER 3
+SOET | GHRUS
+MediaPipe video mode requires strictly increasing timestamps. Creating a new detector 
+run for every video is expensive, so one detector is reused across
+MediaPipe Timestamp Clock maps each video's relative timestamps onto one monotonically
+increasing detector timeline. The original video-relative timestamps are still stored in the archive. 
+
+===== PAGE 26 =====
+3.8 Normalization and Sampling 
+3.9 Archive and Provenance Contract 
+Long videos are sampled uniformly over their full duration. Short videos keep all real frames
+and are right-padded. Archives retain:  
+the valid-timestep mask; 
+source frame indices; 
+source-relative timestamps; 
+source frame count and frames per second;
+raw and normalized coordinates;
+confidence and detection arrays;
+normalization validity. 
+Normalization uses visible pose or hand geometry when available and records when a timestep
+cannot be normalized reliably.  
+Each .npz archive includes the feature arrays plus its text label, split, manifest-relative video
+path, resolved source path, and schema version. Output paths include the official split,
+canonical class label, and a stable ID made from the complete manifest path. This prevents
+collisions between repeated video basenames in different folders. 
+The text label and manifest path are the stable identity. Numeric label IDs are benchmark-
+specific: INCLUDE-50 and full INCLUDE use different label maps. Model loaders therefore
+derive the active numeric ID from the selected manifest and label map, allowing one landmark
+archive to be reused safely. 
+11
+Dataset and System Design 
+CHAPTER 3
+SOET | GHRUS
+
+===== PAGE 27 =====
+CHAPTER 4
+ METHODOLOGY
+AND 
+SYSTEM DESIGN 
+
+===== PAGE 28 =====
+4. Methodology and Model Development 
+The first end-to-end extraction used the INCLUDE class loud: 
+For one sign class, true positives are correctly recognized samples, false positives are other
+signs incorrectly assigned to the class, and false negatives are samples of the class assigned
+elsewhere. The project calculates the following measures for every class. 
+The experimental method was developed in stages: a 21-video extraction pilot, a complete
+INCLUDE-50 benchmark, full-INCLUDE feature reuse and extraction, classical and neural
+model training, and validation-based model selection. The same landmark archives and split
+identities were used across the compared classifiers. 
+Macro F1 is the primary selection measure because every class receives equal weight.
+Accuracy remains useful as the fraction of correctly classified videos, but it can hide poor
+behavior on less frequent classes. 
+4.2 Extraction Pilot 
+4.1 Evaluation Equations 
+Precision = TP / (TP + FP)
+Recall = TP / (TP + FN)
+F1 = 2 x Precision x Recall/(Precision+Recall)
+Macro F1 = mean of the F1scoresforallclasses
+(4.1) 
+(4.2) 
+(4.3) 
+(4.4) 
+Table 4.1 Extraction Pilot 
+Metric 
+Result 
+Successfully extracted 
+Valid landmark archives 
+Failed 
+Videos selected 
+0
+21
+21
+21
+12
+Methodology and Model Development 
+CHAPTER 4
+SOET | GHRUS
+
+===== PAGE 29 =====
+Split
+Metric 
+Classes 
+Samples 
+Result 
+Local availability 
+Test
+Train
+Total
+Pilot feature size 
+Validation 
+Validation warnings 
+50
+50
+50
+50
+77
+689
+192
+958
+0
+1.109 MB 
+100%
+100%
+100%
+100%
+The pilot and INCLUDE-50 work verified: 
+This pilot exercised video decoding, temporal sampling, reusable MediaPipe timestamps, hand
+and pose detection, normalization, compressed archive writing, and independent archive
+validation. 
+These 21 pilot outputs were stored outside the official manifest-organized paths. Later quality
+reporting correctly identified them as unexpected pilot artifacts and excluded them from model
+training. 
+Rather than claim completion of the proposed 180-video local participant collection, the
+project adopted INCLUDE-50 as its controlled pilot benchmark. It supplies official labels
+and fixed train, validation, and test manifests. 
+All 958 manifest-selected videos were converted to MediaPipe .npz archives. Validation found
+958 valid features, no missing features, no invalid features, and no warnings. The 21 earlier loud
+pilot files remained explicitly separate. 
+4.4 Quality Controls 
+4.3 Dataset Used for the Modelling Milestone 
+Table 4.2 Dataset Used for the Modelling Milestone 
+13
+Methodology and Model Development 
+CHAPTER 4
+SOET | GHRUS
+
+===== PAGE 30 =====
+exact manifest coverage by split and class; 
+canonical labels, including paths containing nested Extra folders;
+collision-free feature paths using full manifest-relative identities;
+source metadata and fixed schema in every archive; 
+valid sequence shapes, masks, and timestamps; 
+per-class and per-split hand and pose coverage; 
+resume detection for complete existing archives; 
+atomic writes and checkpointed extraction reports. 
+INCLUDE is an existing isolated-sign dataset, not a new participant collection created  by this
+project. Consequently, Stage 4 does not establish: 
+informed-consent records for newly recruited local participants; 
+a controlled 3-sign by 3-signer local recording balance;
+signer-independent performance unless signer metadata proves the split;
+generalization to live webcams or continuous signing. 
+Those limitations remain deployment and evaluation requirements rather than being  hidden by
+the successful archive validation. 
+Every source video follows this path: 
+Each frame contains 51 landmarks: 21 for each hand and 9 upper-body pose landmarks.
+A temporal frame has 255 values: 
+153 normalized coordinates: 51 landmarks times x, y, and z;
+51 confidence values; 
+51 detection indicators. 
+The temporal input shape for one video is therefore 64 x 255. Padding masks or true 
+sequence lengths prevent artificial padded frames from being treated as observed movement. 
+4.5 Limitations 
+4.6 Shared Input Pipeline 
+14
+Methodology and Model Development 
+CHAPTER 4
+SOET | GHRUS
+
+===== PAGE 31 =====
+4.7 SVM Workflow 
+4.8 LSTM Workflow 
+4.9 Compact Transformer Workflow 
+The Transformer treats every real frame as a token. A learned linear layer projects each 255-value
+frame to a 128-value embedding.  
+Positional embeddings preserve frame order. Self-attention allows any frame to compare directly
+with any other frame, which is useful for start-to-end movement, direction changes, two-hand
+coordination, and hand-to-body relationships. The padding mask excludes artificial frames from
+attention. 
+LSTM means Long Short-Term Memory. It is a recurrent neural network that reads frames
+sequentially and updates an internal hidden state.  
+Input, forget, and output gates regulate what information is stored, removed, and exposed. The
+true sequence length is supplied so padding does not update the recurrent representation. 
+The LSTM preserves movement order, unlike the SVM summary. Its limitation is that
+information from an early frame must travel through every later recurrent step before it can
+influence the final representation. 
+SVM means Support Vector Machine. It cannot directly consume a variable movement  sequence,
+so the 64 frames are summarized into one fixed 1,377-dimensional vector. 
+The summary includes coordinate means, deviations, ranges, first and last positions, velocity
+statistics, confidence statistics, and detection rates. This is computationally inexpensive and
+provides an important classical baseline. Its main limitation is that summarization loses
+much of the precise frame order. 
+C controls the penalty for classification errors. A small C allows a smoother boundary with
+more training errors; a large C tries harder to fit the training samples and may overfit. The RBF
+kernel allows nonlinear class boundaries. 
+SVM training is deterministic for the same data and library implementation; the neural-network
+seed procedure is not required for this baseline.  
+15
+CHAPTER 4
+SOET | GHRUS
+Methodology and Model Development 
+
+===== PAGE 32 =====
+The selected compact configuration uses: 
+The training split updates model parameters. The validation split selects configuration and
+stopping epoch. The test split estimates final performance only after all choices are locked. 
+A larger experiment used dimension 256, 8 heads, 4 layers, and feed-forward dimension 1,024.
+It achieved 88.67% validation Macro F1, below the compact model's three-seed mean of
+90.83%. The larger model was therefore rejected. 
+After every epoch, the model is evaluated on the validation split. Validation Macro F1 
+selects the best checkpoint without consulting the test split. 
+Patience is the number of consecutive non-improving epochs allowed before training stops.
+With patience 12, if no epoch beats the current best validation Macro F1 for 12 epochs,
+training ends and restores the best state. 
+For example, the final compact Transformer reached its best validation result at epoch 62.
+Later epochs did not replace that checkpoint. Final fitting then used train plus validation data
+for exactly the already selected 62 epochs before evaluating the test split once. 
+Table 4.3 Compact Transformer Workflow 
+Setting 
+Value
+Feed-forward dimension 
+Dropout 
+Learning rate 
+Encoder layers
+Attention heads
+Model dimension
+4
+2
+0.3
+128
+256
+0.001
+4.11 Metrics and Dataset Splits 
+4.10 Validation, Early Stopping, and Patience 
+16
+CHAPTER 4
+SOET | GHRUS
+Methodology and Model Development 
+
+===== PAGE 33 =====
+Accuracy is the proportion of correct videos. Macro F1 calculates F1 for every class and
+gives each class equal importance. Macro F1 is the primary selection metric because a model
+should not hide weak classes behind stronger or more frequent classes. 
+Sixteen of the 262 retained classes have no validation example, which means their
+validation behavior cannot be measured directly. All 262 classes are represented in the test
+split. 
+17
+CHAPTER 4
+SOET | GHRUS
+Methodology and Model Development 
+
+===== PAGE 34 =====
+CHAPTER 5
+ RESULTS
+AND
+DISCUSSION
+
+===== PAGE 35 =====
+5. Results and Discussion 
+INCLUDE-50 contains 958 official manifest samples across 50 classes. 
+The manifest-aware audit found: 
+958 valid manifest feature archives; 
+0 missing manifest features; 
+0 invalid manifest features; 
+the exact expected train, validation, and test counts; 
+21 earlier pilot files, correctly reported as unexpected and excluded from 
+every model loader. 
+Each video was represented as a maximum 64-frame landmark sequence containing 51 
+landmarks: 
+21 left-hand landmarks; 
+21 right-hand landmarks;
+9 selected pose landmarks. 
+The temporal input at each frame contained 255 values: 
+Results are reported separately for INCLUDE-50 and the locally complete 262-class
+INCLUDE benchmark. Test values are treated as frozen results. Architecture and epoch
+choices were made from validation Macro F1 before final test evaluation. 
+5.1 Dataset and Feature Integrity 
+Table 5.1 Dataset and Feature Integrity 
+Split
+Samples 
+Test
+Train
+Total
+Validation 
+77
+689
+192
+958
+18
+Results and Discussion 
+CHAPTER 5
+SOET | GHRUS
+
+===== PAGE 36 =====
+153 normalized coordinates: 51 landmarks times 3 coordinates;
+51 MediaPipe confidence values; 
+51 landmark-detection indicators. 
+Short videos were right-padded. GRU and LSTM used true sequence lengths, while the
+Transformer used an attention padding mask. Automated tests verified that changing values in
+padded Transformer frames does not change its prediction. 
+Macro F1 was chosen as the primary selection metric because every sign class must matter
+equally, including classes with fewer evaluation examples.  
+The experimental protocol was: 
+Fit model parameters using the training split. 
+Select hyperparameters, architecture, and stopping epoch using validation Macro F1. 
+Refit the selected configuration using train plus validation samples.
+Evaluate the locked model on the test split. 
+The SVM is deterministic for the same data and configuration. Neural models contain
+randomness in initialization, dropout, and batch order. The Transformer was therefore checked
+using seeds 42, 7, and 21 before final test evaluation. 
+5.2 Evaluation Protocol 
+5.3 Model Configurations 
+19
+Results and Discussion 
+CHAPTER 5
+SOET | GHRUS
+The temporal input at each frame contained 255 values: 
+All models used the same dataset splits and normalized 64-frame landmark sequences. SVM
+used standardized fixed-length features with C=10. GRU and LSTM learned the movement
+between consecutive frames, while the compact Transformer used positional encoding and
+self-attention. Neural models used early stopping based on validation Macro F1. Seed 42 was
+used for the main experiment, with seeds 7 and 21 used to check Transformer stability
+
+===== PAGE 37 =====
+Compact
+Transformer, seed 42
+   98.70% 
+   97.60% 
+    47 
+20
+Results and Discussion 
+CHAPTER 5
+SOET | GHRUS
+5.4 Validation Results 
+Table 5.3.1 Validation Results 
+Model
+Validation accuracy 
+Validation Macro F1 
+Best epoch
+SVM
+LSTM
+GRU
+75.32%
+75.32%
+77.92%
+70.28%
+75.87%
+76.74%
+50
+63
+Not applicable
+Model
+Input
+Main Configuration
+Selection Method
+SVM
+Fixed-Lenght Features
+Standardized features; C=10
+Validation Macro F1
+GRU
+64-Frame Sequence
+Recurrent Sequence Encoder
+Early Stoppping
+LSTM
+64-frame sequence
+LSTM Sequence
+Early Stopping
+Transformer
+64-frame sequence
+Positional Encoding and Self-
+attention
+Early Stopping and
+Multiple Seeds
+Table 5.2 Model Configurations
+Transformer seed 
+Validation accuracy 
+Validation Macro F1 
+Best epoch 
+7
+21
+42
+97.40%
+98.70%
+100.00%
+97.60%
+97.60%
+100.00%
+41
+43
+47
+The Transformer was repeated to determine whether seed 42 was unusually lucky. 
+Table 5.3.2 Validation Results 
+
+===== PAGE 38 =====
+Model
+Test accuracy 
+Test Macro F1 
+Correct predictions 
+SVM
+LSTM
+Compact Transformer 
+67.19%
+71.35%
+97.92%
+63.94%
+63.16%
+97.83%
+129/192
+137/192
+188/192
+Across the three seeds: 
+mean validation Macro F1: 98.40%; 
+population standard deviation: 1.13 percentage points;
+minimum: 97.60%; 
+maximum: 100.00%. 
+This shows that the strong validation result was stable across the tested random
+initializations.  
+Table 5.4 Test Results 
+5.5 Test Results 
+21
+Results and Discussion 
+CHAPTER 5
+SOET | GHRUS
+GRU was retained as a validation comparison and was not independently evaluated on  the test
+split. This avoided unnecessary repeated use of the test data. 
+Although LSTM increased raw accuracy over SVM, it slightly reduced Macro F1. It
+improved some signs while becoming substantially worse on others. Therefore, it did not
+replace SVM under the predefined primary metric. 
+The Transformer improved both accuracy and Macro F1 by a large margin and was the clear
+INCLUDE-50 winner.  
+
+===== PAGE 39 =====
+22
+Results and Discussion 
+CHAPTER 5
+SOET | GHRUS
+All other represented test classes achieved F1 = 1.00. 
+Only four Transformer test videos were misclassified: 
+5.6 Transformer Test Errors 
+Table 5.5 Transformer Test Errors 
+Class
+Actual sign 
+Precision 
+Recall
+Predicted sign 
+F1
+Count 
+Test support 
+boy
+hello
+girl
+year
+paint
+father
+boy
+hello
+year
+0.50
+0.67
+1.00
+1.00
+0.75
+1.00
+1.00
+1.00
+0.71
+0.75
+1.00
+0.86
+girl
+paint
+father
+0.67
+0.80
+0.83
+0.86
+0.86
+0.92
+2
+1
+1
+2
+2
+7
+4
+3
+7
+The lowest non-perfect class F1 scores were: 
+Table 5.6 Transformer Test Errors 
+
+===== PAGE 40 =====
+5.8 Limitations and Interpretation 
+5.9 Reproducibility and Automated Tests 
+5.7 Why the Transformer Performed Well 
+The implementation includes tests for: 
+manifest parsing and nested Extra directories;
+manifest-safe feature paths and metadata;
+temporal sampling and padding; 
+The 97.83% result is valid for the official INCLUDE-50 test split. It must not be interpreted
+as guaranteed accuracy for unseen webcam users.  
+Important limitations are: 
+only 77 validation videos, often one or two per class; 
+possible signer or recording-condition overlap across official splits; isolated
+signs rather than continuous signing; 
+controlled dataset recordings rather than live webcam input; 
+confidence and detection patterns may encode dataset-specific information;
+no signer-independent benchmark has yet been confirmed. 
+The Transformer test result is now frozen. Future changes must not be selected using  
+these four test errors. 
+Recommended later ablations include: 
+coordinates only versus coordinates plus confidence and detection;
+hands only versus hands plus pose; 
+original order versus shuffled frame order; 
+signer-independent evaluation; 
+live webcam and out-of-distribution testing. 
+23
+Results and Discussion 
+CHAPTER 5
+SOET | GHRUS
+The following explanations are supported by the architecture and observed results,although
+ablation studies are required to measure each contribution.  
+
+===== PAGE 41 =====
+This report records the locked SVM, LSTM, and compact Transformer results on the locally
+complete portion of the full INCLUDE benchmark.  
+The unavailable Second (Number) class was excluded before label IDs were reindexed. The
+resulting benchmark contains:  
+Every selected video has a valid 64-frame MediaPipe landmark archive. All models used the
+same official split identities and active full-INCLUDE label map. Test evaluation occurred
+only after validation-based configuration and epoch selection. 
+landmark normalization; 
+data-quality reports; 
+SVM summary feature construction; 
+temporal dataset loading; 
+GRU, LSTM, and Transformer output shapes;
+Transformer padded-frame invariance. 
+At the completion of the compact Transformer implementation, all 53 automated tests passed and
+the selected source files passed lint and compilation checks.  
+Model artifacts and reports are stored outside the repository under the configured processed-data
+root. They include validation checkpoints, final model checkpoints, JSON metric reports, and
+CSV confusion matrices. 
+5.10 Benchmark Scope 
+Table 5.7 Benchmark Scope 
+Split
+Samples
+Test
+Train
+Total
+Classes
+Validation
+347
+816
+262
+3,121
+4,284
+24
+Results and Discussion 
+CHAPTER 5
+SOET | GHRUS
+
+===== PAGE 42 =====
+5.11 Locked Results 
+5.12 Transformer Selection 
+Table 5.8 Locked Results 
+Model 
+Validation 
+accuracy
+Validation 
+Macro F1
+Test accuracy 
+Test Macro F1 
+Correct test 
+videos
+LSTM 
+RBF SVM 
+Compact
+Transformer 
+50.43%
+68.01%
+92.80% 
+43.20%
+62.48%
+91.65% 
+53.92%
+64.83%
+94.36% 
+51.05%
+64.01%
+94.47% 
+440/816
+529/816
+770/816 
+The compact Transformer is the clear winner, improving test Macro F1 by 30.46 percentage points
+over LSTM and 43.42 points over SVM.  
+The compact Transformer used model dimension 128, four attention heads, two encoder layers,
+feed-forward dimension 256, dropout 0.3, and seed 42 for the primary final result. 
+Additional compact seeds produced validation Macro F1 values of 92.11% for seed 7 and
+89.54% for seed 21. The originally planned three compact runs were stable around a mean of
+90.83% with approximately 1.05 percentage points of population standard deviation. 
+A larger Transformer used model dimension 256, eight heads, four layers, feed-forward
+dimension 1,024, and dropout 0.4. It achieved only 88.67% validation Macro F1 and was
+rejected. Increasing capacity did not compensate for the small number of training examples per
+class. 
+The final compact Transformer selected epoch 62, refitted on train plus validation, and reached
+94.47% test Macro F1. It correctly classified 770 of 816 videos. All 262 classes were
+represented in the test split; only afternoon, with one test example, received zero recall. 
+The locked artifact is selected_final.pt, accompanied by the validation checkpoint, JSON report,
+and test confusion matrix.  
+25
+Results and Discussion 
+CHAPTER 5
+SOET | GHRUS
+
+===== PAGE 43 =====
+5.13 Interpretation 
+5.14 Frozen-Test Decision 
+All three test results are now frozen. Future architecture, preprocessing, or hyperparameter
+changes must be selected using training and validation data, not by repeatedly choosing the best
+score on these 816 test videos. 
+The compact Transformer is selected for deployment work. SVM and LSTM remain
+documented reference baselines.  
+The results establish a consistent progression: 
+The Transformer can directly compare distant frames and coordinate both hands with
+upper-body pose. MediaPipe normalization removes much visual nuisance variation, allowing
+the compact model to devote capacity to movement rather than backgrounds and appearance. 
+The 94.47% result applies to the official INCLUDE environment. It does not by itself
+establish signer-independent or live-webcam performance. Cross-dataset and real-time
+evaluation remain necessary. 
+26
+Results and Discussion 
+CHAPTER 5
+SOET | GHRUS
+
+===== PAGE 44 =====
+CHAPTER 5
+ APPLICATION IMPLEMENTATION
+AND
+TESTING
+
+===== PAGE 45 =====
+6. Application Implementation and Testing 
+A continuously sliding window initially produced unstable output because the model had
+learned from complete isolated clips. The webcam script therefore uses an explicit start and
+stop interaction. Space starts a capture, the user performs one sign, and Space stops the
+capture and requests one prediction. Short captures are padded and longer captures are
+sampled uniformly. This interaction matches the training task more closely and makes
+failures easier to log. 
+After model selection, the project moved from offline evaluation to a usable prediction path.
+The implementation includes checkpoint reconstruction, in-memory video prediction, isolated
+webcam capture, output rejection, evaluation logs, API routes, and a browser interface. 
+The TemporalPredictor loads a trusted PyTorch checkpoint, checks that every required
+metadata field is present, reconstructs the recorded architecture, and restores the trained state
+dictionary. It also validates the normalization arrays and requires contiguous class identifiers.
+Real frames are standardized with the stored training mean and standard deviation, while
+padded frames remain zero. Inference runs under torch.inference_mode and returns ranked
+labels with softmax probabilities. 
+6.1 Checkpoint and Prediction Path 
+6.2 Manual Isolated Webcam Capture 
+27
+Application Implementation and Testing
+CHAPTER 6
+SOET | GHRUS
+
+===== PAGE 46 =====
+Figure 6.1 Webcam sign-boundary trial and manual capture workflow 
+6.4 FastAPI and React Interface 
+6.3 Unknown Rejection and Output Control 
+The rejection policy checks the number of frames, hand coverage, pose-normalization
+coverage, top probability, and the margin between the first two predictions. The default policy
+requires at least 16 captured frames in manual mode, 50 percent hand coverage, 80 percent
+normalization coverage, probability of at least 0.75, and a margin of at least 0.20. These values
+are implementation defaults and still require calibration with separate live-development
+recordings. 
+ 
+The FastAPI service exposes health, benchmark, reference-video, uploaded-video prediction,
+and browser-landmark prediction routes. The inference service loads the final checkpoint lazily
+and protects prediction with a lock. The React interface can display the camera, detected
+landmarks, model status, ranked results, benchmark values, reference clips, and a short system
+explanation for demonstrations. Browser landmarks can be sent to the backend as a complete
+isolated sequence. 
+28
+Application Implementation and Testing
+CHAPTER 6
+SOET | GHRUS
+
+===== PAGE 47 =====
+Table 6.1 Application implementation status 
+Component 
+Status 
+Purpose 
+Manual webcam capture 
+React interface 
+Live-user study 
+FastAPI service 
+Video predictor 
+Unknown rejection 
+Checkpoint loader 
+Pending 
+Implemented 
+Implemented 
+Implemented 
+Implemented 
+Implemented 
+Implemented; calibration pending 
+Provides health, benchmark,
+video, and landmark routes. 
+Records one bounded isolated
+gesture. 
+Rejects short or low-quality
+sequences and weak decisions. 
+Runs MediaPipe extraction and
+ranked sequence prediction. 
+Reconstructs the trained
+architecture and label metadata. 
+Shows capture state, landmarks,
+predictions, and benchmark
+evidence. 
+Must measure unseen users, false
+emissions, and end-to-end latency. 
+6.5 Automated Verification 
+The current test suite covers manifests, nested Extra paths, feature schemas, extraction
+metadata, MediaPipe hand assignment, temporal sampling, normalization, quality reports,
+model output shapes, Transformer padding invariance, checkpoint loading, ranked prediction,
+live buffers, rejection, stabilization, evaluation logs, and API behavior. A complete run on 28
+October 2026 passed all 74 tests in 5.45 seconds when the optional test-client dependency and a
+writable temporary directory were supplied. 
+29
+Application Implementation and Testing
+CHAPTER 6
+SOET | GHRUS
+
+===== PAGE 48 =====
+CHAPTER 7
+ CONCLUSION
+AND 
+FUTURE SCOPE
+
+===== PAGE 49 =====
+ 7. Conclusions and future scope 
+Manifest-driven processing prevented pilot files and missing videos from entering the benchmark
+silently.  
+A fixed 51-landmark schema with masks, confidence, timestamps, and normalization was  
+reusable across SVM, recurrent models, and Transformers. 
+The compact Transformer produced the strongest full benchmark; increasing model size did not
+improve validation Macro F1. 
+ 
+Checkpoint metadata, explicit capture boundaries, and automated tests made inference
+reproducible, but live performance remains limited by domain shift and landmark failures. 
+The project produced a reproducible landmark-based isolated Indian Sign Language
+classifier and connected it to offline and live inference components. The strongest result
+came from a compact Transformer operating on MediaPipe hand and pose sequences. It
+reached 94.47 percent Macro F1 on the 262-class full-INCLUDE test split, compared with
+64.01 percent for LSTM and 51.05 percent for the RBF SVM. 
+The benchmark result answers the research question for the INCLUDE environment: the
+extracted landmark sequences contain enough spatial and temporal information to distinguish
+a large isolated-sign vocabulary. It does not establish reliable recognition for arbitrary
+webcam users. The demonstration gap appeared when a known INCLUDE video was
+predicted correctly but newly recorded gestures were often rejected or assigned the wrong
+class. 
+The official INCLUDE split has not been proven signer-disjoint in this project. The
+recordings come from a controlled source environment and may contain signer, background,
+or capture patterns that are easier to learn than a new webcam setting. MediaPipe omits
+facial detail in the selected schema, and overlapping hands can reduce detection coverage.
+The 
+7.1 Conclusions 
+7.2 Current Limitations 
+30
+  Conclusions and future scope 
+CHAPTER 7
+SOET | GHRUS
+
+===== PAGE 50 =====
+model recognizes one sign from a fixed vocabulary and does not segment continuous signing or
+translate ISL grammar. 
+The rejection thresholds are reasonable defaults rather than final operating points. A high
+threshold can reject correct signs, while a low threshold can emit confident but incorrect
+labels. Live evaluation must therefore report both recognition accuracy and false emissions on
+unknown motions. The current presentation interface demonstrates the components but is not
+yet a validated assistive product. 
+31
+CHAPTER 7
+SOET | GHRUS
+Future Scope
+The system can be extended from isolated-sign recognition to continuous Indian Sign Language
+interpretation, where multiple signs are detected from an uninterrupted video stream. Future
+versions may combine MediaPipe landmarks with RGB-based visual features to improve
+recognition when hands overlap, move quickly, or are partially hidden.
+The model can also be trained using a larger and more diverse signer-independent dataset
+covering different people, environments, camera angles and lighting conditions. Additional
+improvements may include automatic gesture-boundary detection, personalised calibration,
+confidence-based unknown-sign rejection and support for regional sign variations.
+For practical deployment, the application can be optimised for mobile and edge devices.
+Recognised signs may be converted into grammatically meaningful sentences, speech or multiple
+Indian languages. Two-way communication could later be supported by generating sign-language
+animations from spoken or written input.
+7.3 Future Scope
+  Conclusions and future scope 
+
+===== PAGE 51 =====
+CHAPTER 8
+ REFERENCE
+
+===== PAGE 52 =====
+8.References 
+[1] Sridhar, G., Gopalakrishnan, R. K., and others, 'INCLUDE: A Large Scale Dataset for Indian Sign
+Language Recognition,' Proceedings of the 28th ACM International Conference on Multimedia, 2020,
+doi:10.1145/3394171.3413528. 
+[2] Lugaresi, C., Tang, J., Nash, H., and others, 'MediaPipe: A Framework for Building Perception 
+Pipelines,' arXiv:1906.08172, 2019. 
+[3] Zhang, F., Bazarevsky, V., Vakunov, A., Tkachenka, A., Sung, G., Chang, C. L., and Grundmann, 
+M., 'MediaPipe Hands: On-device Real-time Hand Tracking,' arXiv:2006.10214, 2020. 
+[4] Cortes, C. and Vapnik, V., 'Support-vector Networks,' Machine Learning, vol. 20, pp. 273-297, 
+1995, doi:10.1007/BF00994018. 
+[5] Hochreiter, S. and Schmidhuber, J., 'Long Short-Term Memory,' Neural Computation, vol. 9, no. 8, 
+pp. 1735-1780, 1997, doi:10.1162/neco.1997.9.8.1735. 
+[6] Vaswani, A., Shazeer, N., Parmar, N., and others, 'Attention Is All You Need,' Advances in Neural 
+Information Processing Systems 30, 2017, arXiv:1706.03762. 
+[7] Joshi, A., Agrawal, S., and Modi, A., 'ISLTranslate: Dataset for Translating Indian Sign Language,' 
+Findings of the Association for Computational Linguistics: ACL 2023, 2023, arXiv:2307.05440. 
+[8] Joshi, A., Mohanty, R., Kanakanti, M., Mangla, A., Choudhary, S., Barbate, M., and Modi, A., 'iSign:
+A Benchmark for Indian Sign Language Processing,' Findings of ACL 2024, pp. 10827-10844, 2024,
+doi:10.18653/v1/2024.findings-acl.643. 
+[9] Sarhan, N., Frintrop, S., and others, 'Unraveling a Decade: A Comprehensive Survey on Isolated 
+Sign Language Recognition,' Proceedings of the ICCV Workshops, 2023. 
+[10] Indian Sign Language Research and Training Centre, 'ISL Dictionary and Frequently Asked 
+Questions,' https://islrtc.nic.in/faq/, accessed 28 October 2026. 
+[11] 
+AI4Bharat, 
+'INCLUDE 
+Dataset 
+Repository 
+and 
+Official 
+Split 
+Manifests,' 
+https://github.com/AI4Bharat/INCLUDE, accessed 28 October 2026. 
+[12] AI4Bharat, 'INCLUDE: Indian Lexicon Sign Language Dataset, Zenodo Version 1,' 
+https://zenodo.org/records/4010759, accessed 28 October 2026. 
+Reference
+32
+CHAPTER 8
+SOET | GHRUS
+
+===== PAGE 53 =====
+CHAPTER 9
+ APENDIX
+
+===== PAGE 54 =====
+Appendix I Reproducibility Commands 
+The following commands describe the main repeatable project operations. Dataset extraction and
+training commands are intentionally shown for documentation and should be run only after
+checking paths, storage space, and device availability. 
+uv run python scripts/report_landmark_dataset_quality.py --config configs/landmarks_include.toml 
+uv run python scripts/train_svm_baseline.py --config configs/landmarks_include.toml --evaluate-test 
+uv run python scripts/train_temporal_baselines.py --config configs/landmarks_include.toml --models lstm --
+device cuda --evaluate-test 
+uv run python scripts/predict_landmark_video.py --video <video> --checkpoint <selected_final.pt> --device cuda
+uv run python scripts/run_webcam_inference.py --checkpoint <selected_final.pt> --device cuda --mirror 
+uv run pytest -q 
+uv run python scripts/train_temporal_baselines.py --config configs/landmarks_include.toml --models transformer
+--device cuda --evaluate-test 
+APENDIX
+33
+CHAPTER 9
+SOET | GHRUS
+
+===== PAGE 55 =====
+Appendix II Feature Schema 
+Table A.1 Temporal feature schema 
+Feature group 
+Count per frame 
+Description 
+Total 
+Left hand coordinates
+Confidence 
+Right hand coordinates
+Detected mask 
+Pose coordinates 
+63
+63
+27
+51 
+51 
+255 
+One confidence value per
+landmark 
+One presence indicator per
+landmark 
+9 landmarks x 3 coordinates
+21 landmarks x 3 coordinates
+21 landmarks x 3 coordinates
+Model values per temporal frame 
+Every sample is represented by at most 64 real frames. Short sequences are padded on the
+right, and the valid-timestep mask identifies the real prefix. Transformer attention masks
+prevent padding from affecting the classification token. 
+34
+Appendix
+CHAPTER 8
+SOET | GHRUS
+
+===== PAGE 56 =====
+Appendix III Final Benchmark Summary 
+Table A.2 Locked test results 
+Benchmark
+Model 
+Test accuracy 
+Test Macro F1 
+INCLUDE-50
+INCLUDE-50
+INCLUDE-50
+Full INCLUDE
+Full INCLUDE
+Full INCLUDE
+LSTM 
+LSTM 
+RBF SVM 
+RBF SVM 
+Compact Transformer 
+Compact Transformer 
+67.19%
+71.35%
+97.92%
+53.92%
+64.83%
+94.36%
+63.94%
+63.16%
+97.83%
+51.05%
+64.01%
+94.47%
+35
+Appendix
+CHAPTER 8
+SOET | GHRUS
+
+===== PAGE 57 =====
+Appendix IV Student Profiles 
+Paste passport-size
+photo here 
+Paste passport-size
+photo here 
+Name: 
+Student ID: 
+Father's name: 
+Mother's name: 
+Date of birth: 
+Email: 
+Permanent address:
+____________________________ 
+Name: 
+Student ID: 
+Father's name: 
+Mother's name: 
+Date of birth: 
+Email: 
+Permanent address:
+____________________________ 
+Keyur Sherke
+GHRUS23011020012 
+____________________________ 
+____________________________ 
+____________________________ 
+____________________________ 
+Divya Lonare
+GHRUS23011020031 
+____________________________ 
+____________________________ 
+____________________________ 
+____________________________ 
+36
+Appendix
+CHAPTER 8
+SOET | GHRUS
+
+===== PAGE 58 =====
+Appendix IV Student Profiles Continued 
+Paste passport-size
+photo here 
+Paste passport-size
+photo here 
+Name: 
+Student ID: 
+Father's name: 
+Mother's name: 
+Date of birth: 
+Email: 
+Permanent address:
+____________________________ 
+Name: 
+Student ID: 
+Father's name: 
+Mother's name: 
+Date of birth: 
+Email: 
+Permanent address:
+____________________________ 
+Lucky Dhepe
+GHRUS23011020044 
+____________________________ 
+____________________________ 
+____________________________ 
+____________________________ 
+Alkesh Soni
+GHRUS23011020023 
+____________________________ 
+____________________________ 
+____________________________ 
+____________________________ 
+37
+Appendix
+CHAPTER 8
+SOET | GHRUS
